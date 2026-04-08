@@ -4,30 +4,44 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { DADOS_EVENTOS } from '../../mocks/event';
 import { Event } from '../../types/event';
 import { FontAwesome } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+import { COLORS, TYPOGRAPHY } from '../constants/theme';
 
 type RenderizarEventoProps = {
   item: Event;
 }
 
-const renderizarEvento = ({ item }: RenderizarEventoProps) => (
-  <View style={styles.card}>
-    <Image source={{ uri: item.imagem }} style={styles.imagemCapa} />
-    
-    <View style={styles.infoContainer}>
-      <Text style={styles.dataTexto}>{item.data}</Text>
-      <Text style={styles.tituloTexto} numberOfLines={2}>{item.titulo}</Text>
-      <Text style={styles.localTexto}>{item.local}</Text>
+const renderizarEvento = ({ item }: RenderizarEventoProps) => {
+  const router = useRouter();
+
+  const handleEventPress = () => {
+    router.push(`/event/${item.id}`);
+  };
+
+  const handleBuyPress = () => {
+    router.push(`/event/${item.id}`);
+  };
+
+  return (
+    <TouchableOpacity style={styles.card} onPress={handleEventPress}>
+      <Image source={{ uri: item.imagem }} style={styles.imagemCapa} />
       
-      <View style={styles.rodapeCard}>
-        <Text style={styles.precoTexto}>{item.preco}</Text>
-        <TouchableOpacity style={styles.botaoComprar}>
-          <FontAwesome name="shopping-cart" size={24} color="white" />
-          <Text style={styles.textoBotao}>Comprar</Text>
-        </TouchableOpacity>
+      <View style={styles.infoContainer}>
+        <Text style={styles.dataTexto}>{item.data}</Text>
+        <Text style={styles.tituloTexto} numberOfLines={2}>{item.titulo}</Text>
+        <Text style={styles.localTexto}>{item.local}</Text>
+        
+        <View style={styles.rodapeCard}>
+          <Text style={styles.precoTexto}>{item.preco}</Text>
+          <TouchableOpacity style={styles.botaoComprar} onPress={handleBuyPress}>
+            <FontAwesome name="shopping-cart" size={24} color="white" />
+            <Text style={styles.textoBotao}>Comprar</Text>
+          </TouchableOpacity>
+        </View>
       </View>
-    </View>
-  </View>
-);
+    </TouchableOpacity>
+  );
+};
 
 export default function HomeScreen() {
   return (
@@ -58,39 +72,39 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F7FA',
+    backgroundColor: COLORS.background,
   },
   header: {
     padding: 20,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: COLORS.surface,
     borderBottomWidth: 1,
-    borderBottomColor: '#EAEAEA',
+    borderBottomColor: COLORS.border,
   },
   headerTitulo: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#1A1A1A',
+    ...TYPOGRAPHY.h2,
     marginBottom: 15,
   },
   inputBusca: {
-    backgroundColor: '#F0F2F5',
+    backgroundColor: COLORS.background,
     paddingHorizontal: 15,
     paddingVertical: 12,
     borderRadius: 8,
     fontSize: 16,
-    color: '#333',
+    color: COLORS.textPrimary,
+    borderWidth: 1,
+    borderColor: COLORS.border,
   },
   listaContainer: {
     padding: 20,
     paddingBottom: 40,
   },
   card: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: COLORS.surface,
     borderRadius: 12,
     marginBottom: 20,
-    overflow: 'hidden', // Garante que a imagem não "vaze" pelos cantos arredondados
-    elevation: 3, // Sombra no Android
-    shadowColor: '#000', // Sombras no iOS
+    overflow: 'hidden',
+    elevation: 3,
+    shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -103,48 +117,45 @@ const styles = StyleSheet.create({
     padding: 15,
   },
   dataTexto: {
-    color: '#FF5A5F', // Cor de destaque típica de apps de ingressos
+    color: COLORS.accent,
     fontWeight: '700',
     fontSize: 14,
     marginBottom: 5,
     textTransform: 'uppercase',
   },
   tituloTexto: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#222222',
+    ...TYPOGRAPHY.h3,
     marginBottom: 8,
   },
   localTexto: {
-    fontSize: 14,
-    color: '#666666',
+    ...TYPOGRAPHY.caption,
     marginBottom: 15,
   },
   rodapeCard: {
-    flexDirection: 'row', // Alinha preço e botão lado a lado
-    justifyContent: 'space-between', // Joga um para cada ponta
-    alignItems: 'center', // Centraliza verticalmente
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     marginTop: 5,
     borderTopWidth: 1,
-    borderTopColor: '#F0F0F0',
+    borderTopColor: COLORS.border,
     paddingTop: 15,
   },
   precoTexto: {
-    fontSize: 16,
+    ...TYPOGRAPHY.body,
     fontWeight: 'bold',
-    color: '#333333',
+    color: COLORS.primary,
   },
   botaoComprar: {
-    backgroundColor: '#0066FF',
+    backgroundColor: COLORS.primary,
     paddingVertical: 8,
     paddingHorizontal: 20,
     borderRadius: 6,
-    flexDirection: "row-reverse",
-    alignContent: "center",
-    gap: 12
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8
   },
   textoBotao: {
-    color: '#FFFFFF',
+    color: COLORS.surface,
     fontWeight: 'bold',
     fontSize: 14,
   },

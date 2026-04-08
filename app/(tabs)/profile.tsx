@@ -1,6 +1,7 @@
 import { useRouter } from "expo-router";
 import { Alert, Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { COLORS, TYPOGRAPHY } from "../constants/theme";
 
 export default function ProfileScreen() {
     const router = useRouter();
@@ -39,14 +40,14 @@ export default function ProfileScreen() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: "#f0f0f0",
+        backgroundColor: COLORS.background,
         justifyContent: "center",
         alignItems: "center",
         padding: 20
     },
     botaoSair: {
         marginTop: 20,
-        backgroundColor: "#FF5A5F",
+        backgroundColor: COLORS.error,
         paddingVertical: 12,
         paddingHorizontal: 30,
         borderRadius: 25,
@@ -59,31 +60,26 @@ const styles = StyleSheet.create({
         marginBottom: 10
     },
     card: {
-        backgroundColor: "#FFFFFF",
+        backgroundColor: COLORS.surface,
         padding: 30,
         borderRadius: 15,
         alignItems: "center",
-
-        //Sombras
         shadowColor: "#000",
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.1,
         shadowRadius: 5,
         elevation: 5,
-
         width: "100%",
         maxWidth: 250
     },
     textName: {
-        fontSize: 24,
-        fontWeight: "bold",
-        color: "#333",
+        ...TYPOGRAPHY.h2,
         marginBottom: 10
     },
     textBio: {
-        fontSize: 16,
+        ...TYPOGRAPHY.body,
         textAlign: "center",
-        color: "#666",
-        lineHeight: 22
+        lineHeight: 22,
+        marginBottom: 20
     }
 });
