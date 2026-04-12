@@ -1,65 +1,42 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import { useState } from "react";
-import { Alert, KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { theme } from "../constants/theme";
 
 export default function LoginScreen() {
     const router = useRouter();
-
-    const [secureText, setSecureText] = useState(true);
-
-    function trocarEstadoSenha() {
-        if (secureText === true) {
-            setSecureText(false);
-        }else {
-            setSecureText(true);
-        }
-    }
 
     function logar() {
         router.replace("/(tabs)/home")
     }
 
     return (
-        <KeyboardAvoidingView
-            behavior={Platform.OS === "ios" ? 'padding' : 'height'}
-            style={styles.container}
-        >
+        <SafeAreaView style={styles.container}>
             <View style={styles.innerContainer}>
-                <Ionicons 
-                    name="apps-outline" 
-                    size={64} 
-                    color={"#007AFF"}
-                    style={styles.logo} 
+                <Ionicons
+                    name="apps-outline"
+                    size={64}
+                    color={theme.colors.primary}
+                    style={styles.logo}
                 />
                 <Text style={styles.title}>Acesse sua conta</Text>
 
                 <Text style={styles.label}>E-mail</Text>
-                <TextInput 
+                <TextInput
                     style={styles.input}
                     placeholder="email@example.com"
                     keyboardType="email-address"
+                    placeholderTextColor={theme.colors.textSecondary}
                 />
 
                 <Text style={styles.label}>Senha</Text>
-                <View style={styles.passwordContainer}>
-                    <TextInput 
-                        style={styles.passwordInput}
-                        placeholder="*********"
-                        secureTextEntry={secureText} 
-                    />
-                    <TouchableOpacity 
-                        onPress={trocarEstadoSenha}
-                        style={styles.iconContainer}
-                    >
-                        <Ionicons
-                            name={secureText ? "eye-off-outline" : "eye-outline"}
-                            size={20}
-                            color={"#8e8e93"}
-                        />
-                    </TouchableOpacity>
-                </View>
+                <TextInput
+                    style={styles.input}
+                    placeholder="*********"
+                    secureTextEntry
+                    placeholderTextColor={theme.colors.textSecondary}
+                />
 
                 <TouchableOpacity
                     style={styles.button}
@@ -69,83 +46,62 @@ export default function LoginScreen() {
                 </TouchableOpacity>
 
             </View>
-        </KeyboardAvoidingView>
+        </SafeAreaView>
     )
 }
 
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: "#FFF"
+        backgroundColor: theme.colors.surface
     },
     innerContainer: {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        paddingHorizontal: 20,
-        paddingBottom: 40
+        paddingHorizontal: theme.spacing.medium,
+        paddingBottom: theme.spacing.xlarge
     },
     logo: {
-        marginBottom: 10
+        marginBottom: theme.spacing.small
     },
     title: {
         fontSize: 24,
         fontWeight: "bold",
-        color: "#1c1c1e",
-        marginBottom: 30 
+        color: theme.colors.textPrimary,
+        marginBottom: theme.spacing.xlarge
     },
     label: {
         alignSelf: "flex-start",
         fontSize: 14,
         fontWeight: '600',
-        color: '#8e8e93',
-        marginBottom: 5,
+        color: theme.colors.textPrimary,
+        marginBottom: theme.spacing.small,
     },
     input: {
         width: "100%",
         height: 50,
         borderWidth: 1,
-        borderColor: "#e5e5ea",
-        borderRadius: 12,
-        paddingHorizontal: 15,
+        borderColor: theme.colors.textSecondary,
+        borderRadius: theme.borderRadius.medium,
+        paddingHorizontal: theme.spacing.medium,
         fontSize: 16,
-        color: "#1c1c1e",
-        backgroundColor: "#fbfbfd",
-        marginBottom: 15
-    },
-    passwordContainer: {
-        flexDirection: "row",
-        width: "100%",
-        height: 50,
-        borderWidth: 1,
-        borderColor: "#e5e5ea",
-        borderRadius: 12,
-        backgroundColor: "#fbfbfd",
-        marginBottom: 10,
-        overflow: "hidden"
-    },
-    passwordInput: {
-        flex: 1,
-        paddingHorizontal: 15,
-        fontSize: 16,
-        color: "#1c1c1e"
-    },
-    iconContainer: {
-        justifyContent: "center",
-        paddingHorizontal: 15
+        color: theme.colors.textPrimary,
+        backgroundColor: theme.colors.background,
+        marginBottom: theme.spacing.medium
     },
     button: {
         width: "100%",
         height: 50,
-        borderRadius: 12,
+        borderRadius: theme.borderRadius.medium,
         justifyContent: 'center',
         alignItems: 'center',
-        marginTop: 10,
-        backgroundColor: "#007AFF"
+        marginTop: theme.spacing.small,
+        backgroundColor: theme.colors.primary
     },
     buttonText: {
         fontSize: 16,
         fontWeight: 'bold',
-        color: "#FFF"
+        color: theme.colors.surface
     }
-})
+});
