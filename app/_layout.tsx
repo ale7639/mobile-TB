@@ -9,5 +9,10 @@ export default function RootLayout() {
                 <Stack.Screen name="(tabs)" />
             </Stack>
         </CartProvider>
+        <Stack screenOptions={{ headerShown: false }} >
+            <Stack.Screen name="login" />
+            <Stack.Screen name="event/[id]" />
+            <Stack.Screen name="(tabs)" />
+        </Stack>
     );
 }

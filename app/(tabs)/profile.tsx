@@ -1,7 +1,10 @@
 import { useRouter } from "expo-router";
 import { Alert, Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+
 import { theme } from "../../constants/theme";
+import { COLORS, TYPOGRAPHY } from "../constants/theme";
+
 
 export default function ProfileScreen() {
     const router = useRouter();
@@ -41,6 +44,7 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: theme.colors.background,
+        backgroundColor: COLORS.background,
         justifyContent: "center",
         alignItems: "center",
         padding: theme.spacing.medium
@@ -51,6 +55,13 @@ const styles = StyleSheet.create({
         paddingVertical: theme.spacing.medium,
         paddingHorizontal: theme.spacing.xlarge,
         borderRadius: theme.borderRadius.xlarge,
+
+        marginTop: 20,
+        backgroundColor: COLORS.error,
+        paddingVertical: 12,
+        paddingHorizontal: 30,
+        borderRadius: 25,
+
         alignItems: "center"
     },
     botaoSairText: {
@@ -65,9 +76,15 @@ const styles = StyleSheet.create({
         marginBottom: theme.spacing.small
     },
     card: {
+
         backgroundColor: theme.colors.surface,
         padding: theme.spacing.xlarge,
         borderRadius: 0, // Quadrado
+
+        backgroundColor: COLORS.surface,
+        padding: 30,
+        borderRadius: 15,
+
         alignItems: "center",
         shadowColor: "#000",
         shadowOffset: { width: 0, height: 2 },
@@ -80,15 +97,23 @@ const styles = StyleSheet.create({
         borderColor: theme.colors.primary,
     },
     textName: {
+
         fontSize: 24,
         fontWeight: "bold",
         color: theme.colors.textPrimary,
         marginBottom: theme.spacing.small
+
+        ...TYPOGRAPHY.h2,
+        marginBottom: 10
+
     },
     textBio: {
-        fontSize: 16,
+        ...TYPOGRAPHY.body,
         textAlign: "center",
+
         color: theme.colors.textSecondary,
         lineHeight: 22
+        lineHeight: 22,
+        marginBottom: 20
     }
 });
