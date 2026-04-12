@@ -1,27 +1,45 @@
 import { Tabs } from "expo-router";
 import { FontAwesome } from "@expo/vector-icons";
+import { theme } from "../../constants/theme";
 
 export default function TabLayout() {
     return (
         <Tabs screenOptions={{
             headerShown: false,
-            tabBarActiveTintColor: "#007AFF",
-            tabBarInactiveTintColor: "#8e8e93"
+            tabBarActiveTintColor: theme.colors.primary,
+            tabBarInactiveTintColor: theme.colors.textSecondary,
+            tabBarStyle: { backgroundColor: theme.colors.surface }
         }}>
-            <Tabs.Screen 
-                name="home" 
-                options={{ 
+            <Tabs.Screen
+                name="home"
+                options={{
                     title: "Home",
-                    tabBarIcon: ({ color }) => <FontAwesome name="home" size={24} color={color} /> 
-                }} 
+                    tabBarIcon: ({ color }) => <FontAwesome name="home" size={24} color={color} />
+                }}
             />
 
-            <Tabs.Screen 
-                name="profile" 
-                options={{ 
+            <Tabs.Screen
+                name="cart"
+                options={{
+                    title: "Carrinho",
+                    tabBarIcon: ({ color }) => <FontAwesome name="shopping-cart" size={24} color={color} />
+                }}
+            />
+
+            <Tabs.Screen
+                name="tickets"
+                options={{
+                    title: "Bilhetes",
+                    tabBarIcon: ({ color }) => <FontAwesome name="ticket" size={24} color={color} />
+                }}
+            />
+
+            <Tabs.Screen
+                name="profile"
+                options={{
                     title: "Perfil",
-                    tabBarIcon: ({ color }) => <FontAwesome name="user" size={24} color={color} /> 
-                }} 
+                    tabBarIcon: ({ color }) => <FontAwesome name="user" size={24} color={color} />
+                }}
             />
         </Tabs>
     )

@@ -1,33 +1,33 @@
 import { FlatList, Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
 import { DADOS_EVENTOS } from '../../mocks/event';
 import { Event } from '../../types/event';
 import { FontAwesome } from '@expo/vector-icons';
+import { theme } from '../../constants/theme';
 
 type RenderizarEventoProps = {
   item: Event;
 }
 
-const renderizarEvento = ({ item }: RenderizarEventoProps) => (
-  <View style={styles.card}>
-    <Image source={{ uri: item.imagem }} style={styles.imagemCapa} />
-    
-    <View style={styles.infoContainer}>
-      <Text style={styles.dataTexto}>{item.data}</Text>
-      <Text style={styles.tituloTexto} numberOfLines={2}>{item.titulo}</Text>
-      <Text style={styles.localTexto}>{item.local}</Text>
-      
-      <View style={styles.rodapeCard}>
+const renderizarEvento = ({ item }: RenderizarEventoProps) => {
+  const router = useRouter();
+
+  return (
+    <TouchableOpacity
+      style={styles.card}
+      onPress={() => router.push(`/event-details?id=${item.id}`)}
+    >
+      <Image source={{ uri: item.imagem }} style={styles.imagemCapa} />
+      <View style={styles.infoContainer}>
+        <Text style={styles.dataTexto}>{item.data}</Text>
+        <Text style={styles.tituloTexto} numberOfLines={2}>{item.titulo}</Text>
+        <Text style={styles.localTexto}>{item.local}</Text>
         <Text style={styles.precoTexto}>{item.preco}</Text>
-        <TouchableOpacity style={styles.botaoComprar}>
-          <FontAwesome name="shopping-cart" size={24} color="white" />
-          <Text style={styles.textoBotao}>Comprar</Text>
-        </TouchableOpacity>
       </View>
-    </View>
-  </View>
-);
+    </TouchableOpacity>
+  );
+};
 
 export default function HomeScreen() {
   return (
@@ -35,10 +35,10 @@ export default function HomeScreen() {
       {/* Cabeçalho */}
       <View style={styles.header}>
         <Text style={styles.headerTitulo}>Descubra Eventos</Text>
-        <TextInput 
+        <TextInput
           style={styles.inputBusca}
           placeholder="Buscar eventos, shows, cursos..."
-          placeholderTextColor="#999"
+          placeholderTextColor={theme.colors.textSecondary}
         />
       </View>
 
@@ -58,94 +58,68 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F7FA',
+    backgroundColor: theme.colors.background,
   },
   header: {
-    padding: 20,
-    backgroundColor: '#FFFFFF',
+    padding: theme.spacing.medium,
+    backgroundColor: theme.colors.surface,
     borderBottomWidth: 1,
-    borderBottomColor: '#EAEAEA',
+    borderBottomColor: theme.colors.textSecondary,
   },
   headerTitulo: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: '#1A1A1A',
-    marginBottom: 15,
+    color: theme.colors.textPrimary,
+    marginBottom: theme.spacing.medium,
   },
   inputBusca: {
-    backgroundColor: '#F0F2F5',
-    paddingHorizontal: 15,
-    paddingVertical: 12,
-    borderRadius: 8,
+    backgroundColor: theme.colors.background,
+    paddingHorizontal: theme.spacing.medium,
+    paddingVertical: theme.spacing.medium,
+    borderRadius: theme.borderRadius.medium,
     fontSize: 16,
-    color: '#333',
+    color: theme.colors.textPrimary,
   },
   listaContainer: {
-    padding: 20,
-    paddingBottom: 40,
+    padding: theme.spacing.medium,
+    paddingBottom: theme.spacing.xlarge,
   },
   card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
-    marginBottom: 20,
-    overflow: 'hidden', // Garante que a imagem não "vaze" pelos cantos arredondados
-    elevation: 3, // Sombra no Android
-    shadowColor: '#000', // Sombras no iOS
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
+    backgroundColor: theme.colors.surface,
+    borderRadius: theme.borderRadius.medium,
+    marginBottom: theme.spacing.medium,
+    overflow: 'hidden',
+    flexDirection: 'row',
   },
   imagemCapa: {
-    width: '100%',
-    height: 160,
+    width: 120,
+    height: 120,
   },
   infoContainer: {
-    padding: 15,
+    flex: 1,
+    padding: theme.spacing.medium,
   },
   dataTexto: {
-    color: '#FF5A5F', // Cor de destaque típica de apps de ingressos
+    color: theme.colors.accent,
     fontWeight: '700',
     fontSize: 14,
-    marginBottom: 5,
+    marginBottom: theme.spacing.small,
     textTransform: 'uppercase',
   },
   tituloTexto: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#222222',
-    marginBottom: 8,
+    color: theme.colors.textPrimary,
+    marginBottom: theme.spacing.small,
   },
   localTexto: {
     fontSize: 14,
-    color: '#666666',
-    marginBottom: 15,
-  },
-  rodapeCard: {
-    flexDirection: 'row', // Alinha preço e botão lado a lado
-    justifyContent: 'space-between', // Joga um para cada ponta
-    alignItems: 'center', // Centraliza verticalmente
-    marginTop: 5,
-    borderTopWidth: 1,
-    borderTopColor: '#F0F0F0',
-    paddingTop: 15,
+    color: theme.colors.textSecondary,
+    marginBottom: theme.spacing.small,
   },
   precoTexto: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#333333',
-  },
-  botaoComprar: {
-    backgroundColor: '#0066FF',
-    paddingVertical: 8,
-    paddingHorizontal: 20,
-    borderRadius: 6,
-    flexDirection: "row-reverse",
-    alignContent: "center",
-    gap: 12
-  },
-  textoBotao: {
-    color: '#FFFFFF',
-    fontWeight: 'bold',
-    fontSize: 14,
+    color: theme.colors.primary,
   },
 });

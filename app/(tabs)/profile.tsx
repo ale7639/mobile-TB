@@ -1,6 +1,7 @@
 import { useRouter } from "expo-router";
 import { Alert, Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { theme } from "../../constants/theme";
 
 export default function ProfileScreen() {
     const router = useRouter();
@@ -8,28 +9,28 @@ export default function ProfileScreen() {
     function onSairPress() {
         router.replace("/login");
     }
-    
+
     return (
         <SafeAreaView style={styles.container}>
             <View style={styles.card}>
-                <Image 
+                <Image
                     source={{
-                        uri: "https://avatars.githubusercontent.com/u/106830297?v=4"
+                        uri: "https://garagem360.com.br/wp-content/uploads/2021/12/bmw_f-850-gs_2019_1_26022019_2338_960_720.jpg"
                     }}
                     style={styles.profileImage}
                 />
 
-                <Text style={styles.textName}>João Grande</Text>
+                <Text style={styles.textName}>Diego/Wallace</Text>
 
                 <Text style={styles.textBio}>
-                    Eu gosto de react native
+                    Off-Road  | 4x4 | Trilhas | Aventura | Natureza
                 </Text>
 
-                <TouchableOpacity 
+                <TouchableOpacity
                     style={styles.botaoSair}
                     onPress={onSairPress}
                 >
-                    <Text>Sair</Text>
+                    <Text style={styles.botaoSairText}>Sair</Text>
                 </TouchableOpacity>
             </View>
         </SafeAreaView>
@@ -39,51 +40,55 @@ export default function ProfileScreen() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: "#f0f0f0",
+        backgroundColor: theme.colors.background,
         justifyContent: "center",
         alignItems: "center",
-        padding: 20
+        padding: theme.spacing.medium
     },
     botaoSair: {
-        marginTop: 20,
-        backgroundColor: "#FF5A5F",
-        paddingVertical: 12,
-        paddingHorizontal: 30,
-        borderRadius: 25,
+        marginTop: theme.spacing.large,
+        backgroundColor: theme.colors.accent,
+        paddingVertical: theme.spacing.medium,
+        paddingHorizontal: theme.spacing.xlarge,
+        borderRadius: theme.borderRadius.xlarge,
         alignItems: "center"
+    },
+    botaoSairText: {
+        color: theme.colors.surface,
+        fontSize: 16,
+        fontWeight: 'bold',
     },
     profileImage: {
         width: 120,
         height: 120,
         borderRadius: 60,
-        marginBottom: 10
+        marginBottom: theme.spacing.small
     },
     card: {
-        backgroundColor: "#FFFFFF",
-        padding: 30,
-        borderRadius: 15,
+        backgroundColor: theme.colors.surface,
+        padding: theme.spacing.xlarge,
+        borderRadius: 0, // Quadrado
         alignItems: "center",
-
-        //Sombras
         shadowColor: "#000",
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.1,
         shadowRadius: 5,
         elevation: 5,
-
         width: "100%",
-        maxWidth: 250
+        maxWidth: 250,
+        borderWidth: 2,
+        borderColor: theme.colors.primary,
     },
     textName: {
         fontSize: 24,
         fontWeight: "bold",
-        color: "#333",
-        marginBottom: 10
+        color: theme.colors.textPrimary,
+        marginBottom: theme.spacing.small
     },
     textBio: {
         fontSize: 16,
         textAlign: "center",
-        color: "#666",
+        color: theme.colors.textSecondary,
         lineHeight: 22
     }
 });
